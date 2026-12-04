@@ -1,0 +1,76 @@
+# Zephyr / CMake / west 构建产物
+/build/
+/build-*/
+/out/
+.twister-out*/
+
+# west 工作区元数据（本仓库为应用树，不纳入版本控制）
+.west/
+
+# 编译与链接输出
+*.o
+*.obj
+*.a
+*.elf
+*.hex
+*.bin
+*.srec
+*.map
+*.lst
+*.axf
+*.d
+*.su
+*.i
+
+# CMake / Ninja 生成文件
+CMakeCache.txt
+CMakeFiles/
+cmake_install.cmake
+Makefile
+build.ninja
+compile_commands.json
+.ninja_deps
+.ninja_log
+
+# ccache
+.ccache/
+
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# IDE / 编辑器
+.vscode/
+.idea/
+*.code-workspace
+*.swp
+*~
+
+# Keil / µVision
+*.uvoptx
+*.uvguix.*
+*.uvmpw
+RTE/
+EventRecorderStub.scvd
+*.scvd
+*.crf
+*.dep
+*.bak
+JLinkLog.txt
+*.dbgconf
+
+# 操作系统
+Thumbs.db
+Desktop.ini
+.DS_Store
+ehthumbs.db
+$RECYCLE.BIN/
+
+# 日志与临时文件
+*.log
+*.tmp
+*.temp
+*.orig
+*.rej

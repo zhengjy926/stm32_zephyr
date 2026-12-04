@@ -1,0 +1,26 @@
+/dts-v1/;
+
+#include <st/f4/stm32f429Xi.dtsi>
+#include <zephyr/dt-bindings/gpio/gpio.h>
+
+/ {
+    model = "ZDYZ STM32F429IGT6 Board";
+
+    chosen {
+        zephyr,flash = &flash0;
+        zephyr,sram = &sram0;
+    };
+
+    aliases {
+        led0 = &status_led;
+    };
+
+    leds {
+        compatible = "gpio-leds";
+
+        status_led: led_0 {
+            gpios = <&gpiob 0 GPIO_ACTIVE_LOW>;
+        };
+    };
+};
+

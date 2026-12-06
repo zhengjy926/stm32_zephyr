@@ -1,5 +1,5 @@
 board:
   name: zdyz_f429
-  description: ZDYZ STM32F429IGT6 board
+  full_name: ZDYZ STM32F429IGT6 board
   socs:
-    - stm32f429xx
+    - name: stm32f429xx

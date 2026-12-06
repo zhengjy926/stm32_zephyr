@@ -2,8 +2,10 @@
 
 #include <st/f4/stm32f429Xi.dtsi>
 #include <zephyr/dt-bindings/gpio/gpio.h>
+#include <st/f4/stm32f429i(e-g)tx-pinctrl.dtsi>
 
 / {
+    compatible = "st,stm32f429";
     model = "ZDYZ STM32F429IGT6 Board";
 
     chosen {
@@ -15,12 +17,43 @@
         led0 = &status_led;
     };
 
-    leds {
+    gpio_leds: leds {
         compatible = "gpio-leds";
 
         status_led: led_0 {
             gpios = <&gpiob 0 GPIO_ACTIVE_LOW>;
         };
     };
+};
+
+&flash0 {
+    reg = <0x08000000 DT_SIZE_K(1024)>;
+    ranges = <0 0x08000000 DT_SIZE_K(1024)>;
+};
+
+&clk_lsi {
+	status = "okay";
+};
+
+&clk_hse {
+	clock-frequency = <DT_FREQ_M(25)>;
+	status = "okay";
+};
+
+&pll {
+	div-m = <15>;
+	mul-n = <216>;
+	div-p = <2>;
+	div-q = <4>;
+	clocks = <&clk_hse>;
+	status = "okay";
+};
+
+&rcc {
+	clocks = <&pll>;
+	clock-frequency = <DT_FREQ_M(180)>;
+	ahb-prescaler = <1>;
+	apb1-prescaler = <4>;
+	apb2-prescaler = <2>;
 };
 

@@ -1,0 +1,30 @@
+/* DEVICETREE-MANAGER-BEGIN: generated region, do not edit inside this block */
+#include <dt-bindings/gpio/gpio.h>
+
+&status_led {
+    label = "YELLOW_LED";
+};
+
+&gpio_leds {
+    led_1 {
+        gpios = <&gpiob 1 GPIO_ACTIVE_LOW>;
+        label = "RED_LED";
+    };
+};
+
+&usart1 {
+    status = "okay";
+    pinctrl-0 = <&usart1_tx_pa9 &usart1_rx_pa10>;
+    pinctrl-names = "default";
+};
+
+/ {
+    chosen {
+        zephyr,console = &usart1;
+    };
+};
+
+&usart1_tx_pa9 {
+    slew-rate = "high-speed";
+};
+/* DEVICETREE-MANAGER-END */
